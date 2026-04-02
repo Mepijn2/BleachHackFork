@@ -7,8 +7,11 @@
  * file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
  */
 package org.bleachhack.gui;
+// 1.20.4 package not supported
+//import net.minecraft.block.enums.Instrument;
+//this is replacement
 
-import net.minecraft.block.enums.Instrument;
+import net.minecraft.block.enums.NoteBlockInstrument;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.DiffuseLighting;
 import net.minecraft.item.ItemStack;
@@ -122,8 +125,8 @@ public class NotebotScreen extends WindowScreen {
 				drawContext.drawTextWithShadow(textRenderer, "Noteblocks: ", textX, y + 62, 0x80f080);
 
 				int c2 = 0;
-				for (Entry<Instrument, ItemStack> e : NotebotUtils.INSTRUMENT_TO_ITEM.entrySet()) {
-					int count = (int) entry.requirements.stream().filter(n -> n.instrument == e.getKey().ordinal()).count();
+                for (Entry<NoteBlockInstrument, ItemStack> e : NotebotUtils.INSTRUMENT_TO_ITEM.entrySet()) {
+                    int count = (int) entry.requirements.stream().filter(n -> n.instrument == e.getKey().ordinal()).count();
 
 					if (count != 0) {
 						// itemRenderer.zOffset = 500 - c2 * 20;
