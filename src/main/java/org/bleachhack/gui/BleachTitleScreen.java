@@ -33,10 +33,14 @@ import org.bleachhack.gui.window.WindowScreen;
 import org.bleachhack.gui.window.widget.WindowButtonWidget;
 import org.bleachhack.gui.window.widget.WindowTextWidget;
 import org.bleachhack.module.mods.UI;
+import org.bleachhack.util.BleachLogger;
 import org.bleachhack.util.io.BleachFileHelper;
 import org.bleachhack.util.io.BleachOnlineMang;
 
 import java.net.http.HttpResponse.BodyHandlers;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Random;
 
@@ -48,14 +52,35 @@ public class BleachTitleScreen extends WindowScreen {
 	private static String splash;
 	private static int splashTicks;
 
-	static {
-		BleachOnlineMang.getResourceAsync("splashes.txt", BodyHandlers.ofLines()).thenAccept(st -> {
-			if (st != null) {
-				List<String> list = st.toList();
-				splash = list.get(new Random().nextInt(list.size()));
-			}
-		});
-	}
+    static {
+        try {
+            // File located in game dir
+            Path splashPath = Paths.get("splashes.txt");
+
+
+            if (!Files.exists(splashPath)) {
+                Files.createFile(splashPath);
+
+
+                List<String> defaultSplashes = List.of(
+                        "Mepijn's Version!",
+                        "Keep bleach updated!",
+                        "Edit splashes.txt to add more!"
+                );
+
+                Files.write(splashPath, defaultSplashes);
+            }
+
+            // Read splashes from file
+            List<String> list = Files.readAllLines(splashPath);
+
+            if (!list.isEmpty()) {
+                splash = list.get(new Random().nextInt(list.size()));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 	public BleachTitleScreen() {
 		super(Text.translatable("narrator.screen.title"));
